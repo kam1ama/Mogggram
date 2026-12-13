@@ -8,16 +8,19 @@ permissions:
 
 jobs:
   upstream-debug:
-    name: Build upstream Telegram Android source
+    name: Build pinned Telegram Android source
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
       - name: Checkout MOGGRAM
         uses: actions/checkout@v4
 
-      - name: Clone Telegram source with submodules
+      - name: Clone pinned Telegram source with submodules
         run: |
-          git clone --recursive --shallow-submodules https://github.com/DrKLO/Telegram.git telegram-upstream
+          git clone --no-checkout https://github.com/DrKLO/Telegram.git telegram-upstream
+          git -C telegram-upstream fetch --depth 1 origin 4a0740dc2a41e53bbb563eee9dafdcf3999bb8d7
+          git -C telegram-upstream checkout --detach 4a0740dc2a41e53bbb563eee9dafdcf3999bb8d7
+          git -C telegram-upstream submodule update --init --recursive
           git -C telegram-upstream rev-parse HEAD | tee telegram-upstream-commit.txt
           git -C telegram-upstream submodule status --recursive
 
