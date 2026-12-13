@@ -10,9 +10,10 @@
 - [x] Identify the upstream Telegram Android source and review its build requirements
 - [x] Document GPL-2.0, attribution, branding, and source-publication constraints
 - [x] Document the required API and Firebase configuration
-- [x] Add a manual CI workflow that clones upstream with recursive submodules and attempts its Docker build (not yet run)
-- [ ] Pin an upstream commit and import the complete source tree with submodules
-- [ ] Build the unmodified upstream client successfully
+- [x] Pin upstream commit `4a0740dc2a41e53bbb563eee9dafdcf3999bb8d7`
+- [x] Add the complete upstream repository as a Git submodule, with recursive submodule support
+- [x] Add a reproducible CI workflow that builds the pinned upstream source
+- [ ] Re-run the upstream build through the submodule-based workflow
 - [ ] Apply MOGGRAM application identity and branding
 - [ ] Verify Telegram authentication and basic messaging
 
@@ -31,4 +32,4 @@
 
 ## Current state
 
-The current APK is a UI prototype only. It does not yet authenticate with Telegram or send and receive messages. The upstream source has not yet been imported.
+The repository now contains the pinned Telegram Android source as a Git submodule. The previous successful Docker build validated the upstream revision before it was added as a submodule. The submodule-based workflow must be run once to verify recursive checkout in CI. The current MOGGRAM APK is still the separate Compose prototype; Telegram login and messaging are not yet integrated into that APK.
