@@ -28,7 +28,7 @@ The upstream project also documents Firebase configuration for push notification
 
 ## Integration sequence
 
-1. Pin and record the upstream commit used as the MOGGRAM base.
+1. Pin and record the upstream commit used as the MOGGRAM base. The first verified Docker build used upstream commit `4a0740dc2a41e53bbb563eee9dafdcf3999bb8d7`; the manual CI workflow is now pinned to this exact revision.
 2. Import the complete source tree and all required submodules; do not copy isolated UI classes.
 3. Preserve upstream license and notice files.
 4. Establish a clean upstream build before making branding changes.
