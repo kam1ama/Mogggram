@@ -17,14 +17,14 @@ Upstream source: https://github.com/DrKLO/Telegram
 
 ## Upstream build environment
 
-The upstream build guide currently specifies:
+The upstream README currently specifies:
 - Android Studio 2025.1.4
-- Android SDK 36
+- Android SDK 35
 - Android NDK 27.2.12479018
 - JDK 17 / the Gradle version pinned by upstream
 - A recursive clone with submodules, using the upstream instructions
 
-The upstream project also documents Firebase configuration for push notifications, a project-specific `BuildVars.java`, and signing configuration. These must be configured for MOGGRAM rather than reusing production credentials or signing keys.
+The upstream project also documents Firebase configuration for push notifications, a project-specific `BuildVars.java`, and signing configuration. These must be configured for MOGGRAM rather than reusing production credentials or signing keys. Always re-check the upstream README before pinning a commit because build requirements can change.
 
 ## Integration sequence
 
