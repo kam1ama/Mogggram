@@ -25,7 +25,7 @@ Upstream source: https://github.com/DrKLO/Telegram
 
 ## Upstream build environment
 
-The first verified upstream Docker build used the pinned revision above and completed successfully before the source was added as a submodule. The upstream build environment currently specifies Android SDK 36, NDK 27.2.12479018, JDK 17, Gradle 8.13, and CMake 3.22.1 in its Docker build. Re-check the files at the pinned revision before changing these requirements.
+The upstream Docker build using the pinned revision and recursive Git submodule checkout completed successfully in GitHub Actions run `49128801726` on 2026-12-13. The workflow verifies the exact pinned commit before building. The upstream build environment currently specifies Android SDK 36, NDK 27.2.12479018, JDK 17, Gradle 8.13, and CMake 3.22.1 in its Docker build. Re-check the files at the pinned revision before changing these requirements.
 
 The upstream project also documents Firebase configuration for push notifications, a project-specific `BuildVars.java`, and signing configuration. These must be configured for MOGGRAM rather than reusing production credentials or signing keys.
 
@@ -34,7 +34,7 @@ The upstream project also documents Firebase configuration for push notification
 1. [x] Pin and record the upstream commit.
 2. [x] Add the complete upstream repository as a Git submodule.
 3. [x] Configure recursive submodule checkout in the upstream CI workflow.
-4. [ ] Verify a clean build using the new submodule-based workflow.
+4. [x] Verify a clean build using the new submodule-based workflow (GitHub Actions run `49128801726`).
 5. [ ] Apply MOGGRAM application identity, package IDs, app label, and original launcher artwork in a dedicated patch.
 6. [ ] Configure MOGGRAM's own API credentials and optional Firebase project through protected build secrets or local ignored configuration.
 7. [ ] Build and test login, chat list, one-to-one messaging, groups, channels, media transfer, notifications, and account logout.
@@ -52,4 +52,4 @@ Never place any of these values in a public commit. Use GitHub Actions secrets o
 
 ## Current status
 
-The pinned Telegram source is now present in the repository as a Git submodule. The submodule-based CI workflow is configured to run automatically when the submodule or workflow changes. This is source integration, not yet a MOGGRAM-branded Telegram client: the separate Compose APK still does not authenticate with Telegram or send and receive messages.
+The pinned Telegram source is present in the repository as a Git submodule, and the recursive CI build has succeeded. This verifies the upstream build foundation only; it is not yet a MOGGRAM-branded Telegram client. The separate Compose APK still does not authenticate with Telegram or send and receive messages. The next code change must inspect the pinned upstream Gradle, manifest, and build-configuration files before creating a small, reviewable MOGGRAM branding patch.
