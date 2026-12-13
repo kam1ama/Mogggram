@@ -2,9 +2,17 @@
 
 ## Decision
 
-MOGGRAM will be an independent, clearly unofficial Telegram client based on the public Telegram Android source. The existing Compose prototype is a temporary shell and must not be presented as a working messenger.
+MOGGRAM is an independent, clearly unofficial Telegram client based on the public Telegram Android source. The existing Compose prototype is a temporary shell and must not be presented as a working messenger.
 
 Upstream source: https://github.com/DrKLO/Telegram
+
+## Imported source
+
+- Git submodule path: `telegram-upstream`
+- Upstream repository: `https://github.com/DrKLO/Telegram.git`
+- Pinned upstream revision: `4a0740dc2a41e53bbb563eee9dafdcf3999bb8d7`
+- The submodule is pinned to a specific commit, not a moving branch.
+- CI checks out the submodule recursively so upstream nested dependencies are included.
 
 ## Important project constraints
 
@@ -17,26 +25,21 @@ Upstream source: https://github.com/DrKLO/Telegram
 
 ## Upstream build environment
 
-The current upstream build documentation specifies:
-- Android Studio 2025.1.4
-- Android SDK 36 (platform 36 / build-tools 36.0.0 in the upstream Docker build)
-- Android NDK 27.2.12479018
-- JDK 17 / the Gradle version pinned by upstream
-- A recursive clone with submodules, using the upstream instructions
+The first verified upstream Docker build used the pinned revision above and completed successfully before the source was added as a submodule. The upstream build environment currently specifies Android SDK 36, NDK 27.2.12479018, JDK 17, Gradle 8.13, and CMake 3.22.1 in its Docker build. Re-check the files at the pinned revision before changing these requirements.
 
-The upstream project also documents Firebase configuration for push notifications, a project-specific `BuildVars.java`, and signing configuration. These must be configured for MOGGRAM rather than reusing production credentials or signing keys. The upstream Docker build also pins Gradle 8.13 and CMake 3.22.1. Requirements can change, so re-check the upstream README and Dockerfile against the exact commit before pinning it.
+The upstream project also documents Firebase configuration for push notifications, a project-specific `BuildVars.java`, and signing configuration. These must be configured for MOGGRAM rather than reusing production credentials or signing keys.
 
 ## Integration sequence
 
-1. Pin and record the upstream commit used as the MOGGRAM base. The first verified Docker build used upstream commit `4a0740dc2a41e53bbb563eee9dafdcf3999bb8d7`; the manual CI workflow is now pinned to this exact revision.
-2. Import the complete source tree and all required submodules; do not copy isolated UI classes.
-3. Preserve upstream license and notice files.
-4. Establish a clean upstream build before making branding changes.
-5. Change application identity, package IDs, app label, launcher artwork, and client-specific configuration in a dedicated MOGGRAM patch.
-6. Configure MOGGRAM's own API credentials and optional Firebase project through protected build secrets or local ignored configuration.
-7. Build and test login, chat list, one-to-one messaging, groups, channels, media transfer, notifications, and account logout.
-8. Reapply the MOGGRAM visual design incrementally and keep upstream changes reviewable.
-9. Publish the corresponding source and notices with any distributed derivative build.
+1. [x] Pin and record the upstream commit.
+2. [x] Add the complete upstream repository as a Git submodule.
+3. [x] Configure recursive submodule checkout in the upstream CI workflow.
+4. [ ] Verify a clean build using the new submodule-based workflow.
+5. [ ] Apply MOGGRAM application identity, package IDs, app label, and original launcher artwork in a dedicated patch.
+6. [ ] Configure MOGGRAM's own API credentials and optional Firebase project through protected build secrets or local ignored configuration.
+7. [ ] Build and test login, chat list, one-to-one messaging, groups, channels, media transfer, notifications, and account logout.
+8. [ ] Reapply the MOGGRAM visual design incrementally and keep upstream changes reviewable.
+9. [ ] Publish the corresponding source and notices with any distributed derivative build.
 
 ## Credentials and secrets
 
@@ -49,4 +52,4 @@ Never place any of these values in a public commit. Use GitHub Actions secrets o
 
 ## Current status
 
-The repository has not yet imported the upstream source. The existing Compose app is still a prototype. This document is an integration plan, not a claim that Telegram login or messaging already works.
+The pinned Telegram source is now present in the repository as a Git submodule. The submodule-based CI workflow is configured to run automatically when the submodule or workflow changes. This is source integration, not yet a MOGGRAM-branded Telegram client: the separate Compose APK still does not authenticate with Telegram or send and receive messages.
