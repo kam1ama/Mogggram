@@ -1,0 +1,42 @@
+name: Telegram upstream build check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  upstream-debug:
+    name: Build upstream Telegram Android source
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout MOGGRAM
+        uses: actions/checkout@v4
+
+      - name: Clone Telegram source with submodules
+        run: |
+          git clone --recursive --shallow-submodules https://github.com/DrKLO/Telegram.git telegram-upstream
+          git -C telegram-upstream rev-parse HEAD | tee telegram-upstream-commit.txt
+          git -C telegram-upstream submodule status --recursive
+
+      - name: Build upstream Docker image
+        working-directory: telegram-upstream
+        run: docker build --tag moggram-telegram-builder .
+
+      - name: Build upstream Android packages
+        run: |
+          docker run --rm \
+            --volume "${{ github.workspace }}/telegram-upstream:/home/source" \
+            moggram-telegram-builder
+
+      - name: Upload upstream build outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: moggram-upstream-build
+          path: |
+            telegram-upstream/TMessagesProj/build/outputs/apk/**/*.apk
+            telegram-upstream-commit.txt
+          if-no-files-found: error
+          retention-days: 7
