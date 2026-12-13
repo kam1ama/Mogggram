@@ -4,7 +4,7 @@ An Android Telegram client project with a distinct MOGGRAM identity and an optio
 
 ## Project status
 
-This repository currently contains the initial Android application scaffold. It is **not yet a complete Telegram client** and does not yet connect to Telegram's production services.
+This repository currently contains the early Android UI prototype with a local-only demo privileges panel. It is **not yet a complete Telegram client** and does not yet connect to Telegram's production services.
 
 ## Planned milestones
 
