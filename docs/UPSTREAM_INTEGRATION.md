@@ -4,12 +4,17 @@
 
 MOGGRAM is an independent, clearly unofficial Telegram client based on the public Telegram Android source. The existing Compose prototype is a temporary shell and must not be presented as a working messenger.
 
-Upstream source: https://github.com/DrKLO/Telegram
+Fork maintained for MOGGRAM: https://github.com/kam1ama/Telegram-Android
+
+Original fork parent: https://github.com/TelegramMessenger/Telegram-Android
+
+The fork is a separate repository under the MOGGRAM owner's account. The selected pinned commit is verified to exist in the fork.
 
 ## Imported source
 
 - Git submodule path: `telegram-upstream`
-- Upstream repository: `https://github.com/DrKLO/Telegram.git`
+- MOGGRAM fork repository: `https://github.com/kam1ama/Telegram-Android.git`
+- Original source lineage: `TelegramMessenger/Telegram-Android`
 - Pinned upstream revision: `4a0740dc2a41e53bbb563eee9dafdcf3999bb8d7`
 - The submodule is pinned to a specific commit, not a moving branch.
 - CI checks out the submodule recursively so upstream nested dependencies are included.
@@ -52,4 +57,4 @@ Never place any of these values in a public commit. Use GitHub Actions secrets o
 
 ## Current status
 
-The pinned Telegram source is present in the repository as a Git submodule, and the recursive CI build has succeeded. This verifies the upstream build foundation only; it is not yet a MOGGRAM-branded Telegram client. The separate Compose APK still does not authenticate with Telegram or send and receive messages. The next code change must inspect the pinned upstream Gradle, manifest, and build-configuration files before creating a small, reviewable MOGGRAM branding patch.
+The pinned Telegram source is present in the repository as a Git submodule, now configured to use the MOGGRAM-owned fork `kam1ama/Telegram-Android`. The pinned commit `4a0740dc2a41e53bbb563eee9dafdcf3999bb8d7` was verified to exist in that fork. The recursive CI build has succeeded against the previous source URL; a new run is required to verify the MOGGRAM fork URL. This verifies the upstream build foundation only; it is not yet a MOGGRAM-branded Telegram client. The separate Compose APK still does not authenticate with Telegram or send and receive messages. The next code change must inspect the pinned upstream Gradle, manifest, and build-configuration files before creating a small, reviewable MOGGRAM branding patch.
