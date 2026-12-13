@@ -155,7 +155,7 @@ private fun AdminPage() {
     Column(Modifier.fillMaxSize().padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Text("Админ-панель", style = MaterialTheme.typography.headlineLarge)
         Text("Управление демонстрационными привилегиями", color = MaterialTheme.colorScheme.primary)
-        OutlinedTextField(value = amount, onValueChange = { amount = it.filter(Char::isDigit).take(7) },
+        OutlinedTextField(value = amount, onValueChange = { amount = it.filter { char -> char.isDigit() }.take(7) },
             label = { Text("Количество демо-Stars") }, modifier = Modifier.fillMaxWidth())
         Button(onClick = {
             val value = amount.toIntOrNull()
