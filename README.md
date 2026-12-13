@@ -1,28 +1,35 @@
 # MOGGRAM
 
-An Android Telegram client project with a distinct MOGGRAM identity and an optional **local-only** customization/privilege sandbox.
+An independent, unofficial Android Telegram client project with MOGGRAM branding and an optional **local-only** customization sandbox.
 
-## Project status
+## Current project status
 
-This repository currently contains the early Android UI prototype with a local-only demo privileges panel. It is **not yet a complete Telegram client** and does not yet connect to Telegram's production services.
+The current APK is an early Compose prototype. It contains a navigation shell and local demo Stars, demo Premium label, gift collection, and admin controls. It does **not** yet sign in to Telegram, display real chats, or send and receive messages.
 
-## Planned milestones
+The next engineering milestone is importing and building the complete upstream Telegram Android source, including its required submodules. This is a substantial integration, not a Gradle library dependency.
 
-1. Establish a reproducible Android build and MOGGRAM visual identity.
-2. Integrate the upstream Telegram Android client while preserving required license notices and attribution.
-3. Add a clearly separated local sandbox for UI experiments such as demo Stars, demo Premium labels, and a local gift collection.
-4. Test authentication, chats, media, calls, notifications, and upgrades against the supported Telegram APIs.
+## Roadmap
+
+1. Preserve the prototype as a visual and local-feature sandbox.
+2. Import the upstream Android client with all required submodules and license notices.
+3. Establish a clean upstream build before applying MOGGRAM branding.
+4. Configure MOGGRAM's own API credentials and optional Firebase project securely.
+5. Test authentication, chats, groups, channels, media, notifications, and logout.
+6. Reapply the MOGGRAM Android-style visual design and customization features.
+
+See [the upstream integration plan](docs/UPSTREAM_INTEGRATION.md) and [the roadmap](docs/ROADMAP.md).
 
 ## Important boundaries
 
-- Demo Stars, Premium labels, and gifts in the local sandbox are illustrative app-local data. They do not alter Telegram server balances, subscriptions, purchases, or account entitlements.
-- Real Telegram functionality must use documented Telegram APIs and must not impersonate official purchases or deceive other users.
-- The upstream Telegram Android source is separately licensed. Before importing or distributing modified upstream code, preserve its license, copyright notices, and required source-code obligations. Review the current upstream license and Telegram API terms.
+- Demo Stars, Premium labels, and gifts are app-local examples. They do not alter Telegram server balances, subscriptions, purchases, or account entitlements.
+- MOGGRAM is an unofficial third-party client and must be clearly presented as such.
+- The upstream Telegram Android source is GPL-2.0. Preserve its license and notices, and meet the applicable source-publication obligations when distributing a derivative.
+- Protect account data, login codes, session credentials, and message content. Never commit API hashes, signing passwords, or private keys.
 
-## Build
+## Prototype build
 
-Open this project in Android Studio with JDK 17 and Android SDK 35 installed, then sync Gradle and run the `:app` configuration.
+The current Compose prototype can be opened in Android Studio with JDK 17 and Android SDK 35. The upstream Telegram client has its own build requirements; follow the current upstream README after source integration.
 
 ## Package
 
-Initial application ID: `org.moggram.android`
+Current prototype application ID: `org.moggram.android`
