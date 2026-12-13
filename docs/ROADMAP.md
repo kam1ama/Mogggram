@@ -13,7 +13,7 @@
 - [x] Pin upstream commit `4a0740dc2a41e53bbb563eee9dafdcf3999bb8d7`
 - [x] Add the complete upstream repository as a Git submodule, with recursive submodule support
 - [x] Add a reproducible CI workflow that builds the pinned upstream source
-- [ ] Re-run the upstream build through the submodule-based workflow
+- [x] Re-run the upstream build through the submodule-based workflow (GitHub Actions run `49128801726`, successful)
 - [ ] Apply MOGGRAM application identity and branding
 - [ ] Verify Telegram authentication and basic messaging
 
@@ -32,4 +32,4 @@
 
 ## Current state
 
-The repository now contains the pinned Telegram Android source as a Git submodule. The previous successful Docker build validated the upstream revision before it was added as a submodule. The submodule-based workflow must be run once to verify recursive checkout in CI. The current MOGGRAM APK is still the separate Compose prototype; Telegram login and messaging are not yet integrated into that APK.
+The repository contains the pinned Telegram Android source as a Git submodule, and the recursive submodule-based workflow has completed successfully (run `49128801726`). This verifies that CI can check out the pinned upstream source and build its Android packages. The current MOGGRAM APK is still the separate Compose prototype; Telegram login and messaging are not yet integrated into that APK.
