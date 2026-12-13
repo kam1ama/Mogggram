@@ -12,16 +12,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
-      - name: Checkout MOGGRAM
+      - name: Checkout MOGGRAM and pinned Telegram submodule
         uses: actions/checkout@v4
+        with:
+          submodules: recursive
 
-      - name: Clone pinned Telegram source with submodules
+      - name: Verify pinned Telegram source and submodules
         run: |
-          git clone --no-checkout https://github.com/DrKLO/Telegram.git telegram-upstream
-          git -C telegram-upstream fetch --depth 1 origin 4a0740dc2a41e53bbb563eee9dafdcf3999bb8d7
-          git -C telegram-upstream checkout --detach 4a0740dc2a41e53bbb563eee9dafdcf3999bb8d7
-          git -C telegram-upstream submodule update --init --recursive
           git -C telegram-upstream rev-parse HEAD | tee telegram-upstream-commit.txt
+          test "$(cat telegram-upstream-commit.txt)" = "4a0740dc2a41e53bbb563eee9dafdcf3999bb8d7"
           git -C telegram-upstream submodule status --recursive
 
       - name: Build upstream Docker image
