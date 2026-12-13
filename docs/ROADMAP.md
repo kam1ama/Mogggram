@@ -12,6 +12,7 @@
 - [x] Document the required API and Firebase configuration
 - [x] Pin upstream commit `4a0740dc2a41e53bbb563eee9dafdcf3999bb8d7`
 - [x] Add the complete upstream repository as a Git submodule, with recursive submodule support
+- [x] Create the MOGGRAM-owned fork `kam1ama/Telegram-Android` and point the submodule URL to it
 - [x] Add a reproducible CI workflow that builds the pinned upstream source
 - [x] Re-run the upstream build through the submodule-based workflow (GitHub Actions run `49128801726`, successful)
 - [ ] Apply MOGGRAM application identity and branding
