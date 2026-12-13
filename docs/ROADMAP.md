@@ -10,6 +10,7 @@
 - [x] Identify the upstream Telegram Android source and review its build requirements
 - [x] Document GPL-2.0, attribution, branding, and source-publication constraints
 - [x] Document the required API and Firebase configuration
+- [x] Add a manual CI workflow that clones upstream with recursive submodules and attempts its Docker build (not yet run)
 - [ ] Pin an upstream commit and import the complete source tree with submodules
 - [ ] Build the unmodified upstream client successfully
 - [ ] Apply MOGGRAM application identity and branding
