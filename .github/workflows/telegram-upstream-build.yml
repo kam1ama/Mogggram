@@ -16,7 +16,7 @@ jobs:
   upstream-debug:
     name: Build pinned Telegram Android source
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 180
     steps:
       - name: Checkout MOGGRAM and pinned Telegram submodule
         uses: actions/checkout@v4
