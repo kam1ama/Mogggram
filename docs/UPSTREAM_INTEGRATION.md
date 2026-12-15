@@ -40,7 +40,7 @@ The upstream project also documents Firebase configuration for push notification
 2. [x] Add the complete upstream repository as a Git submodule.
 3. [x] Configure recursive submodule checkout in the upstream CI workflow.
 4. [x] Verify a clean build using the MOGGRAM-fork submodule workflow (GitHub Actions run `49154773104`).
-5. [ ] Apply MOGGRAM application identity, package IDs, app label, and original launcher artwork in a dedicated patch.
+5. [x] Apply MOGGRAM application ID (`org.moggram.android`), app label, and original launcher artwork in fork PR #1 (merged as `2fb2c47efcf0ef5076f61a338effc153b61225da`).
 6. [ ] Configure MOGGRAM's own API credentials and optional Firebase project through protected build secrets or local ignored configuration.
 7. [ ] Build and test login, chat list, one-to-one messaging, groups, channels, media transfer, notifications, and account logout.
 8. [ ] Reapply the MOGGRAM visual design incrementally and keep upstream changes reviewable.
@@ -57,4 +57,4 @@ Never place any of these values in a public commit. Use GitHub Actions secrets o
 
 ## Current status
 
-The pinned Telegram source is present in the repository as a Git submodule, now configured to use the MOGGRAM-owned fork `kam1ama/Telegram-Android`. The pinned commit `4a0740dc2a41e53bbb563eee9dafdcf3999bb8d7` was verified to exist in that fork. The recursive CI build has succeeded against the previous source URL; a new run is required to verify the MOGGRAM fork URL. This verifies the upstream build foundation only; it is not yet a MOGGRAM-branded Telegram client. The separate Compose APK still does not authenticate with Telegram or send and receive messages. The next code change must inspect the pinned upstream Gradle, manifest, and build-configuration files before creating a small, reviewable MOGGRAM branding patch.
+The Telegram source is present as a Git submodule pointing to `kam1ama/Telegram-Android`, pinned to the MOGGRAM branding commit `2fb2c47efcf0ef5076f61a338effc153b61225da`. Fork PR #1 applies the MOGGRAM app label, application ID, and original vector launcher icon. CI runs `49557965027` (upstream Docker build) and `49557965025` (Android debug build) are validating this revision. The app has not yet been tested for real Telegram login or messaging. The upstream API ID/hash are still present in BuildVars and must be replaced with MOGGRAM's own credentials before a public or production release; never publish those upstream credentials as MOGGRAM's own.
