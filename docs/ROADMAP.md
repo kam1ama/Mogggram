@@ -33,4 +33,4 @@
 
 ## Current state
 
-The repository contains the pinned Telegram Android source as a Git submodule, and the recursive submodule-based workflow has completed successfully (run `49128801726`). This verifies that CI can check out the pinned upstream source and build its Android packages. The current MOGGRAM APK is still the separate Compose prototype; Telegram login and messaging are not yet integrated into that APK.
+The repository contains the pinned Telegram Android source as a Git submodule pointing to the MOGGRAM-owned fork. The fork-based recursive build completed successfully in GitHub Actions run `49154773104` after increasing the job timeout to 180 minutes. CI produced two upstream APKs (Huawei and standalone), which are still upstream-branded and are not yet MOGGRAM releases. The current MOGGRAM APK is still the separate Compose prototype; Telegram login and messaging are not yet integrated into that APK.
