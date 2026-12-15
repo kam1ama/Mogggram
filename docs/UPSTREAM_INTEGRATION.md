@@ -30,7 +30,7 @@ The fork is a separate repository under the MOGGRAM owner's account. The selecte
 
 ## Upstream build environment
 
-The upstream Docker build using the pinned revision and recursive Git submodule checkout completed successfully in GitHub Actions run `49128801726` on 2026-12-13. The workflow verifies the exact pinned commit before building. The upstream build environment currently specifies Android SDK 36, NDK 27.2.12479018, JDK 17, Gradle 8.13, and CMake 3.22.1 in its Docker build. Re-check the files at the pinned revision before changing these requirements.
+The upstream Docker build using the MOGGRAM-owned fork, pinned revision, and recursive Git submodule checkout completed successfully in GitHub Actions run `49154773104` on 2026-12-13. The workflow verifies the exact pinned commit before building. It produced two upstream APK artifacts (Huawei and standalone); these are not yet MOGGRAM-branded builds. The upstream build environment currently specifies Android SDK 36, NDK 27.2.12479018, JDK 17, Gradle 8.13, and CMake 3.22.1 in its Docker build. Re-check the files at the pinned revision before changing these requirements.
 
 The upstream project also documents Firebase configuration for push notifications, a project-specific `BuildVars.java`, and signing configuration. These must be configured for MOGGRAM rather than reusing production credentials or signing keys.
 
@@ -39,7 +39,7 @@ The upstream project also documents Firebase configuration for push notification
 1. [x] Pin and record the upstream commit.
 2. [x] Add the complete upstream repository as a Git submodule.
 3. [x] Configure recursive submodule checkout in the upstream CI workflow.
-4. [x] Verify a clean build using the new submodule-based workflow (GitHub Actions run `49128801726`).
+4. [x] Verify a clean build using the MOGGRAM-fork submodule workflow (GitHub Actions run `49154773104`).
 5. [ ] Apply MOGGRAM application identity, package IDs, app label, and original launcher artwork in a dedicated patch.
 6. [ ] Configure MOGGRAM's own API credentials and optional Firebase project through protected build secrets or local ignored configuration.
 7. [ ] Build and test login, chat list, one-to-one messaging, groups, channels, media transfer, notifications, and account logout.
