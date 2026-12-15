@@ -26,7 +26,7 @@ jobs:
       - name: Verify pinned Telegram source and submodules
         run: |
           git -C telegram-upstream rev-parse HEAD | tee telegram-upstream-commit.txt
-          test "$(cat telegram-upstream-commit.txt)" = "4a0740dc2a41e53bbb563eee9dafdcf3999bb8d7"
+          test "$(cat telegram-upstream-commit.txt)" = "2fb2c47efcf0ef5076f61a338effc153b61225da"
           git -C telegram-upstream submodule status --recursive
 
       - name: Build upstream Docker image
