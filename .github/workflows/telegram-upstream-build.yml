@@ -23,10 +23,13 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Verify pinned Telegram source and submodules
+      - name: Checkout MOGGRAM build-fix commit and submodules
         run: |
+          git -C telegram-upstream fetch origin d5135742effec42841f23ee695cc21e762dbcf63
+          git -C telegram-upstream checkout --detach d5135742effec42841f23ee695cc21e762dbcf63
+          git -C telegram-upstream submodule update --init --recursive
           git -C telegram-upstream rev-parse HEAD | tee telegram-upstream-commit.txt
-          test "$(cat telegram-upstream-commit.txt)" = "2fb2c47efcf0ef5076f61a338effc153b61225da"
+          test "$(cat telegram-upstream-commit.txt)" = "d5135742effec42841f23ee695cc21e762dbcf63"
           git -C telegram-upstream submodule status --recursive
 
       - name: Build upstream Docker image
