@@ -25,11 +25,11 @@ jobs:
 
       - name: Checkout MOGGRAM build-fix commit and submodules
         run: |
-          git -C telegram-upstream fetch origin ca9f13263229bb2cc803194b767bf50ae055cf37
-          git -C telegram-upstream checkout --detach ca9f13263229bb2cc803194b767bf50ae055cf37
+          git -C telegram-upstream fetch origin dc0baf957692dea22d46e72bc3555204133a6540
+          git -C telegram-upstream checkout --detach dc0baf957692dea22d46e72bc3555204133a6540
           git -C telegram-upstream submodule update --init --recursive
           git -C telegram-upstream rev-parse HEAD | tee telegram-upstream-commit.txt
-          test "$(cat telegram-upstream-commit.txt)" = "ca9f13263229bb2cc803194b767bf50ae055cf37"
+          test "$(cat telegram-upstream-commit.txt)" = "dc0baf957692dea22d46e72bc3555204133a6540"
           git -C telegram-upstream submodule status --recursive
 
       - name: Build upstream Docker image
@@ -37,8 +37,15 @@ jobs:
         run: docker build --tag moggram-telegram-builder .
 
       - name: Build upstream Android packages
+        env:
+          MOGGRAM_API_ID: ${{ secrets.MOGGRAM_API_ID }}
+          MOGGRAM_API_HASH: ${{ secrets.MOGGRAM_API_HASH }}
         run: |
+          test -n "$MOGGRAM_API_ID"
+          test -n "$MOGGRAM_API_HASH"
           docker run --rm \
+            --env MOGGRAM_API_ID \
+            --env MOGGRAM_API_HASH \
             --volume "${{ github.workspace }}/telegram-upstream:/home/source" \
             moggram-telegram-builder
 
