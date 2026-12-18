@@ -25,11 +25,11 @@ jobs:
 
       - name: Checkout MOGGRAM build-fix commit and submodules
         run: |
-          git -C telegram-upstream fetch origin dc0baf957692dea22d46e72bc3555204133a6540
-          git -C telegram-upstream checkout --detach dc0baf957692dea22d46e72bc3555204133a6540
+          git -C telegram-upstream fetch origin 3bee156cf1027f437fe6dcc911a02f98f49c3c9c
+          git -C telegram-upstream checkout --detach 3bee156cf1027f437fe6dcc911a02f98f49c3c9c
           git -C telegram-upstream submodule update --init --recursive
           git -C telegram-upstream rev-parse HEAD | tee telegram-upstream-commit.txt
-          test "$(cat telegram-upstream-commit.txt)" = "dc0baf957692dea22d46e72bc3555204133a6540"
+          test "$(cat telegram-upstream-commit.txt)" = "3bee156cf1027f437fe6dcc911a02f98f49c3c9c"
           git -C telegram-upstream submodule status --recursive
 
       - name: Build upstream Docker image
