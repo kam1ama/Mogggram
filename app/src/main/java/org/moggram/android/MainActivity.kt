@@ -64,7 +64,7 @@ private fun MoggramApp() {
                         label = { Text("Подарки") })
                     NavigationBarItem(selected = selectedTab == 3, onClick = { selectedTab = 3 },
                         icon = { androidx.compose.material3.Icon(Icons.Rounded.Settings, contentDescription = null) },
-                        label = { Text("Админ") })
+                        label = { Text("Настройки") })
                 }
             }
         ) { padding ->
@@ -74,7 +74,7 @@ private fun MoggramApp() {
                         "Это стартовый интерфейс. Настоящие чаты появятся после интеграции официального исходного кода Telegram Android.")
                     1 -> PrivilegesPage()
                     2 -> GiftsPage()
-                    else -> AdminPage()
+                    else -> SettingsPage()
                 }
             }
         }
@@ -147,37 +147,17 @@ private fun GiftsPage() {
 }
 
 @Composable
-private fun AdminPage() {
-    val context = LocalContext.current
-    val prefs = remember { context.getSharedPreferences("moggram_local_demo", Context.MODE_PRIVATE) }
-    var confirmation by remember { mutableStateOf("Изменения применяются только локально.") }
-    var amount by remember { mutableStateOf("500") }
-    Column(Modifier.fillMaxSize().padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        Text("Админ-панель", style = MaterialTheme.typography.headlineLarge)
-        Text("Управление демонстрационными привилегиями", color = MaterialTheme.colorScheme.primary)
-        OutlinedTextField(value = amount, onValueChange = { amount = it.filter { char -> char.isDigit() }.take(7) },
-            label = { Text("Количество демо-Stars") }, modifier = Modifier.fillMaxWidth())
-        Button(onClick = {
-            val value = amount.toIntOrNull()
-            if (value != null && value in 1..1_000_000) {
-                val total = (prefs.getInt("demo_stars", 0) + value).coerceAtMost(1_000_000)
-                prefs.edit().putInt("demo_stars", total).apply()
-                confirmation = "Добавлено $value демо-Stars. Новый баланс: $total."
-            } else confirmation = "Введи число от 1 до 1 000 000."
-        }) { Text("Выдать себе демо-Stars") }
-        Button(onClick = {
-            prefs.edit().putBoolean("demo_premium", true).apply()
-            confirmation = "Локальный демо-Premium включён."
-        }) { Text("Включить демо-Premium") }
-        Button(onClick = {
-            val count = prefs.getInt("demo_gifts", 0) + 1
-            prefs.edit().putInt("demo_gifts", count).apply()
-            confirmation = "Добавлен демо-подарок. Всего: $count."
-        }) { Text("Добавить демо-подарок") }
+private fun SettingsPage() {
+    Column(Modifier.fillMaxSize().padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Text("Настройки MOGGRAM", style = MaterialTheme.typography.headlineLarge)
         Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)) {
-            Text(confirmation, Modifier.padding(16.dp))
+            Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("MOGGRAM • Creator Panel", style = MaterialTheme.typography.titleLarge)
+                Text("Закрытая панель создателя не показывается в обычной навигации.")
+                Text("Доступ будет включён только после проверки владельца по ID из авторизованной Telegram-сессии и серверного подтверждения.", style = MaterialTheme.typography.bodyMedium)
+                Text("До подключения такой проверки панель заблокирована для всех аккаунтов.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+            }
         }
-        Text("Важно: админ-панель не меняет серверные данные Telegram, реальные Stars, покупки или подписки.",
-            style = MaterialTheme.typography.bodySmall)
+        Text("Stars и подарки в этой демонстрационной оболочке — только локальные тестовые данные. Они не меняют баланс Telegram.", style = MaterialTheme.typography.bodySmall)
     }
 }
