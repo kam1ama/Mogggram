@@ -8,6 +8,9 @@ on:
       - ".gitmodules"
       - "telegram-upstream"
       - ".github/workflows/telegram-upstream-build.yml"
+      - "docs/ROADMAP.md"
+      - "docs/TELEGRAM_INTEGRATION.md"
+      - "docs/UPSTREAM_INTEGRATION.md"
 
 permissions:
   contents: read
