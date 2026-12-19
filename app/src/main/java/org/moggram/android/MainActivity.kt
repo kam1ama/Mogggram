@@ -24,7 +24,6 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
@@ -64,17 +63,16 @@ private fun MoggramApp() {
                         label = { Text("Подарки") })
                     NavigationBarItem(selected = selectedTab == 3, onClick = { selectedTab = 3 },
                         icon = { androidx.compose.material3.Icon(Icons.Rounded.Settings, contentDescription = null) },
-                        label = { Text("Админ") })
+                        label = { Text("Настройки") })
                 }
             }
         ) { padding ->
             Surface(Modifier.fillMaxSize().padding(padding), color = MaterialTheme.colorScheme.background) {
                 when (selectedTab) {
-                    0 -> InfoPage("MOGGRAM", "Твой независимый клиент Telegram",
-                        "Это стартовый интерфейс. Настоящие чаты появятся после интеграции официального исходного кода Telegram Android.")
+                    0 -> InfoPage()
                     1 -> PrivilegesPage()
                     2 -> GiftsPage()
-                    else -> AdminPage()
+                    else -> SettingsPage()
                 }
             }
         }
@@ -82,15 +80,15 @@ private fun MoggramApp() {
 }
 
 @Composable
-private fun InfoPage(title: String, subtitle: String, body: String) {
+private fun InfoPage() {
     LazyColumn(Modifier.fillMaxSize().padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        item { Spacer(Modifier.height(8.dp)); Text(title, style = MaterialTheme.typography.headlineLarge) }
-        item { Text(subtitle, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary) }
+        item { Spacer(Modifier.height(8.dp)); Text("MOGGRAM", style = MaterialTheme.typography.headlineLarge) }
+        item { Text("Твой клиент Telegram", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary) }
         item {
             Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)) {
                 Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text("MOGGRAM • 0.2.0", style = MaterialTheme.typography.titleLarge)
-                    Text(body, style = MaterialTheme.typography.bodyLarge)
+                    Text("MOGGRAM • prototype shell", style = MaterialTheme.typography.titleLarge)
+                    Text("Это отдельная демонстрационная оболочка. Настоящие чаты и функции Telegram работают в upstream-клиенте и не реализуются этим экраном.")
                 }
             }
         }
@@ -147,37 +145,16 @@ private fun GiftsPage() {
 }
 
 @Composable
-private fun AdminPage() {
-    val context = LocalContext.current
-    val prefs = remember { context.getSharedPreferences("moggram_local_demo", Context.MODE_PRIVATE) }
-    var confirmation by remember { mutableStateOf("Изменения применяются только локально.") }
-    var amount by remember { mutableStateOf("500") }
+private fun SettingsPage() {
     Column(Modifier.fillMaxSize().padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        Text("Админ-панель", style = MaterialTheme.typography.headlineLarge)
-        Text("Управление демонстрационными привилегиями", color = MaterialTheme.colorScheme.primary)
-        OutlinedTextField(value = amount, onValueChange = { amount = it.filter { char -> char.isDigit() }.take(7) },
-            label = { Text("Количество демо-Stars") }, modifier = Modifier.fillMaxWidth())
-        Button(onClick = {
-            val value = amount.toIntOrNull()
-            if (value != null && value in 1..1_000_000) {
-                val total = (prefs.getInt("demo_stars", 0) + value).coerceAtMost(1_000_000)
-                prefs.edit().putInt("demo_stars", total).apply()
-                confirmation = "Добавлено $value демо-Stars. Новый баланс: $total."
-            } else confirmation = "Введи число от 1 до 1 000 000."
-        }) { Text("Выдать себе демо-Stars") }
-        Button(onClick = {
-            prefs.edit().putBoolean("demo_premium", true).apply()
-            confirmation = "Локальный демо-Premium включён."
-        }) { Text("Включить демо-Premium") }
-        Button(onClick = {
-            val count = prefs.getInt("demo_gifts", 0) + 1
-            prefs.edit().putInt("demo_gifts", count).apply()
-            confirmation = "Добавлен демо-подарок. Всего: $count."
-        }) { Text("Добавить демо-подарок") }
+        Text("Настройки", style = MaterialTheme.typography.headlineLarge)
         Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)) {
-            Text(confirmation, Modifier.padding(16.dp))
+            Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("MOGGRAM", style = MaterialTheme.typography.titleLarge)
+                Text("Демонстрационная оболочка • версия 0.2.0")
+                Text("Панель создателя не показывается в обычной навигации. Она появится в настоящем Telegram-клиенте только после подключения проверки владельца по авторизованному Telegram ID.")
+            }
         }
-        Text("Важно: админ-панель не меняет серверные данные Telegram, реальные Stars, покупки или подписки.",
-            style = MaterialTheme.typography.bodySmall)
+        Text("Настройки аккаунта, уведомлений и приватности находятся в полноценном Telegram-клиенте.")
     }
 }
