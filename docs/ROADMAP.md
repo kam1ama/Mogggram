@@ -1,36 +1,37 @@
-# MOGGRAM roadmap
+# MOGGRAM roadmap — pre-own-server milestone
 
-## Milestone 0 — prototype shell
-- [x] Establish repository and Android project structure
-- [x] Add Compose-based Android entry point
-- [x] Add local-only demo Stars, Premium label, gifts, and admin controls
-- [x] Verify prototype APK build in GitHub Actions
+MOGGRAM is an unofficial Telegram Android client. Until MOGGRAM operates its own backend, Telegram account data, chats, messages, gifts, and Stars continue to be provided by Telegram's infrastructure. Client-side demo values must never be represented as real Telegram entitlements.
 
-## Milestone 1 — Telegram Android foundation
-- [x] Identify the upstream Telegram Android source and review its build requirements
-- [x] Document GPL-2.0, attribution, branding, and source-publication constraints
-- [x] Document the required API and Firebase configuration
-- [x] Pin upstream commit `4a0740dc2a41e53bbb563eee9dafdcf3999bb8d7`
-- [x] Add the complete upstream repository as a Git submodule, with recursive submodule support
-- [x] Create the MOGGRAM-owned fork `kam1ama/Telegram-Android` and point the submodule URL to it
-- [x] Add a reproducible CI workflow that builds the pinned upstream source
-- [x] Re-run the upstream build through the submodule-based workflow (GitHub Actions run `49128801726`, successful)
-- [x] Apply MOGGRAM application ID, app label, and original launcher artwork in fork PR #1 (merged)
-- [ ] Verify Telegram authentication and basic messaging
+## Phase A — branded Android client
+- [x] Maintain a separate MOGGRAM Android repository and app namespace.
+- [x] Keep Telegram Android source as a pinned, reviewable submodule.
+- [x] Set the app label to MOGGRAM in the base and Russian resources.
+- [x] Keep the upstream GPL notices and source lineage.
+- [ ] Verify the exact branded APK on a physical Android device (launcher label, icon, login screen, chat list).
+- [ ] Replace any remaining user-facing first-party Telegram app-name branding with MOGGRAM where legally and technically appropriate, while retaining accurate references to Telegram as the service/network.
+- [ ] Confirm package ID, deep links, notifications, file sharing, and app updates.
 
-## Milestone 2 — MOGGRAM experience
-- [ ] Replace the temporary Compose shell with the integrated client navigation
-- [ ] Apply the Material You / Android-style MOGGRAM design system
-- [ ] Add customization settings, themes, animations, and chat appearance controls
-- [ ] Integrate the local-only demo sandbox without misrepresenting Telegram entitlements
+## Phase B — complete client experience before MOGGRAM servers
+- [ ] Integrate the MOGGRAM visual design into the real Telegram client, not the standalone Compose prototype.
+- [ ] Apply a consistent dark/light theme, typography, spacing, navigation, icons, and original MOGGRAM artwork.
+- [ ] Add local customization settings: theme, accent, chat list density, message appearance, animations, and haptics.
+- [ ] Add a private Creator Panel UI, hidden from normal navigation. Until owner verification exists, privileged actions stay disabled.
+- [ ] Keep local demo Stars, Premium labels, and gifts isolated, persistent only on-device, and explicitly labelled DEMO.
+- [ ] Add a demo gift collection with original placeholder assets; do not counterfeit real Telegram gifts or alter Telegram balances.
+- [ ] Add diagnostics and privacy controls without logging message contents, login codes, or session secrets.
 
-## Milestone 3 — quality and release
-- [ ] Test chats, groups, channels, media, notifications, and logout
-- [ ] Add accessibility and localization checks
-- [ ] Verify privacy and secure handling of credentials/session data
-- [ ] Publish required source and license notices for distributed builds
-- [ ] Create a signed release build using project-owned signing credentials
+## Phase C — test and release readiness
+- [ ] Build debug APK from the exact pinned MOGGRAM fork commit.
+- [ ] Test fresh install, login, account switching, chats, groups, channels, media, notifications, permissions, and logout on device.
+- [ ] Test offline/error states and migration/update behavior.
+- [ ] Verify no API secrets, signing keys, or Firebase private configuration are committed.
+- [ ] Prepare release signing and publish required GPL-2.0 corresponding source and notices.
 
-## Current state
+## Explicitly deferred until MOGGRAM backend exists
+- Owner-only server authorization and audited privileged actions.
+- Server-synced MOGGRAM profile, settings, inventory, and demo economy.
+- Any MOGGRAM-native Stars, paid gifts, purchases, or premium entitlements.
+- Multi-device synchronization of MOGGRAM-only data.
 
-The repository pins the MOGGRAM-owned Telegram fork at branding commit `2fb2c47efcf0ef5076f61a338effc153b61225da`. The first branding patch changes the app label, application ID, and standalone launcher icon. GitHub Actions runs `49557965027` and `49557965025` are validating the branded source. Real login and messaging are not yet verified; MOGGRAM's own Telegram API credentials and project-specific Firebase/signing configuration remain outstanding.
+## Important distinction
+The Telegram client can connect to Telegram's existing servers before MOGGRAM's own servers exist. The MOGGRAM backend is only needed for MOGGRAM-specific server-side features. No local UI or client-side switch can create real Telegram Stars, Premium, or gift entitlements.
