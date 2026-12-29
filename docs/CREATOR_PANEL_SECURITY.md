@@ -1,30 +1,30 @@
-# MOGGRAM Creator Panel
+# MOGGRAM Creator Panel — owner authorization contract
 
-## Product rule
-The Creator Panel is a private owner-only area. It is not a public admin console and must not appear in ordinary navigation.
+## Owner account
+The only configured owner Telegram user ID is provisioned as a server-side secret/configuration value. It must never be embedded in the Android APK, checked into source, or exposed in client logs.
 
-## Access requirements
-- Identify the owner by the Telegram account ID returned by the authenticated MOGGRAM/Telegram session.
-- Compare that ID against an owner ID provisioned outside the client source (server-side configuration).
-- Require a second factor for sensitive actions.
-- Deny access by default when the owner ID is missing, the account is logged out, or identity cannot be verified.
-- Never trust a hidden button, local preference, editable app setting, or a client-side role flag as proof of ownership.
-- Do not provide controls that alter real Telegram Stars, gifts, Premium, purchases, or other server-side balances. Those remain governed by Telegram's services.
-- Clearly separate local demo data from real Telegram account data.
+## Authentication flow
+1. The Android client obtains the current Telegram account identity from the authenticated Telegram session using a supported, trusted integration point.
+2. The client requests a short-lived Creator Panel authorization assertion from the MOGGRAM backend over TLS.
+3. The backend validates the session/assertion and compares the authenticated Telegram user ID with the server-side owner ID.
+4. The backend returns a short-lived, scoped token only for the owner. Non-owner, logged-out, unverifiable, and error states are denied.
+5. Every privileged backend action revalidates the token and owner authorization. The client never decides ownership by a local boolean, preference, hidden gesture, PIN, package name, or editable setting.
 
-## Planned sections
-1. Creator overview and app diagnostics.
-2. Feature flags for MOGGRAM-only client features.
-3. Theme and appearance preview.
-4. Local demo Stars and demo gifts, visibly labelled as test data.
-5. Build/version information and diagnostic export.
+## API contract (proposed; not implemented)
+- `POST /v1/creator/session`: accepts a verifiable authenticated-session proof; returns a short-lived scoped token or 403.
+- `GET /v1/creator/overview`: requires creator token; returns app diagnostics and feature-flag state.
+- `PATCH /v1/creator/features/{key}`: requires creator token; changes MOGGRAM-only feature flags and writes an audit event.
+- `GET /v1/creator/audit`: requires creator token; returns owner action history.
 
-## Implementation sequence
-1. Add an owner identity provider to the real Telegram-backed application.
-2. Add a server-verified owner authorization check; fail closed.
-3. Remove the current public Admin navigation item from the demo shell.
-4. Add a private entry point that is shown only after owner authorization.
-5. Add audit logging for privileged actions and tests for non-owner denial.
+No endpoint may modify Telegram's real Stars balance, Premium entitlement, gift inventory, payments, or other Telegram-side state. Those are controlled by Telegram's official services. Demo Stars and demo gifts remain local, visibly labelled test data.
 
-## Current repository limitation
-The Compose shell under `app/` is a demo UI and is not the authenticated Telegram client. It cannot safely determine the signed-in Telegram account. The real client is brought in through the `telegram-upstream` submodule/build workflow. Do not claim owner-only security until the identity check is integrated with that authenticated client.
+## Android UI requirements
+- Do not show Creator Panel in ordinary navigation.
+- A private entry point may be added only after the backend has returned a valid creator authorization assertion.
+- On logout, token expiry, account switch, network failure, or verification error, immediately close the panel and clear privileged state.
+- Never store creator passwords or long-lived bearer tokens in plain SharedPreferences.
+- Use Android Keystore-backed storage for any short-lived credential that must persist.
+- Include tests for owner success, non-owner denial, logout, account switch, token expiry, and backend failure.
+
+## Current implementation status
+The Compose app under `app/` is a demo shell and does not have a trusted Telegram session identity provider or MOGGRAM backend. Therefore the Creator Panel remains locked for every account. This is intentional; do not replace it with a client-only owner ID check and do not claim owner-only access is implemented until the trusted identity and server authorization are integrated.
