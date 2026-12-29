@@ -16,6 +16,7 @@ MOGGRAM is an unofficial Telegram Android client. Until MOGGRAM operates its own
 - [ ] Apply a consistent dark/light theme, typography, spacing, navigation, icons, and original MOGGRAM artwork.
 - [ ] Add local customization settings: theme, accent, chat list density, message appearance, animations, and haptics.
 - [ ] Add a private Creator Panel UI, hidden from normal navigation. Until owner verification exists, privileged actions stay disabled.
+- [x] Define the server-side, fail-closed owner authorization contract and audit requirements (implementation remains pending).
 - [ ] Keep local demo Stars, Premium labels, and gifts isolated, persistent only on-device, and explicitly labelled DEMO.
 - [ ] Add a demo gift collection with original placeholder assets; do not counterfeit real Telegram gifts or alter Telegram balances.
 - [ ] Add diagnostics and privacy controls without logging message contents, login codes, or session secrets.
@@ -26,6 +27,11 @@ MOGGRAM is an unofficial Telegram Android client. Until MOGGRAM operates its own
 - [ ] Test offline/error states and migration/update behavior.
 - [ ] Verify no API secrets, signing keys, or Firebase private configuration are committed.
 - [ ] Prepare release signing and publish required GPL-2.0 corresponding source and notices.
+
+## Current implementation status
+- The Creator Panel security contract is documented in `docs/CREATOR_PANEL_SECURITY.md`.
+- The current Compose app under `app/` remains a demo shell; it is not the authenticated Telegram client.
+- The real Telegram-based APK must be built and tested separately through `telegram-upstream-build.yml`.
 
 ## Explicitly deferred until MOGGRAM backend exists
 - Owner-only server authorization and audited privileged actions.
